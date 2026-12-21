@@ -16,7 +16,10 @@ from generar_reporte import calcular, extraer  # noqa: E402
 def datos():
     if not conexion.BASE_DEMO.exists():
         pytest.skip("Primero ejecuta: python src/crear_base_demo.py")
-    return extraer(date(2025, 1, 1), date(2026, 6, 30))
+    # Las pruebas siempre usan la base demo, aunque tengas un .env con tu SAP HANA.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(conexion, "hana_configurado", lambda: False)
+        yield extraer(date(2025, 1, 1), date(2026, 6, 30))
 
 
 def test_usa_la_demo_sin_variables_de_hana(datos):
