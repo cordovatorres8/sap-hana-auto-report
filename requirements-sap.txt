@@ -1,0 +1,3 @@
+# Solo si vas a conectarte a un SAP HANA real
+-r requirements.txt
+hdbcli>=2.19
